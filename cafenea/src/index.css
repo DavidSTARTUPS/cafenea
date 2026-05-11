@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Canvas / Backgrounds ── */
+  --color-background:     #FCFBF8;
+  --color-surface:        #FFFFFF;
+  --color-surface-alt:    #F6F4ED;
+
+  /* ── Typography & Principal Structural Elements ── */
+  --color-primary:        #2C2C2C;
+  --color-brand-dark:     #3A2C24;
+  
+  /* ── Accents & Highlights ── */
+  --color-accent:         #D96D42;
+  --color-accent-muted:   #E2A38A;
+  
+  /* ── Inclusivity & Welcome ── */
+  --color-calm:           #8E9A86;
+
+  /* ── Typography ── */
+  --font-heading: 'Cormorant Garamond', 'Georgia', serif;
+  --font-body:    'Manrope', system-ui, -apple-system, sans-serif;
+}
+
+html {
+  /* Native smooth scrolling acting as lightweight Lenis alternative */
+  scroll-behavior: smooth;
+  background-color: var(--color-background);
+  color: var(--color-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  /* Prevent scroll bounce on iOS to feel more like an app */
+  overscroll-behavior-y: none; 
+}
+
+/* ── Mobile Optimization Rules ── */
+
+/* Touch targets (Minimum 44x44px bounding boxes) */
+button, a, .touch-target { 
+  cursor: pointer;
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Inputs larger than 16px prevent iOS zoom */
+input, select, textarea {
+  font-size: 16px;
+}
+
+/* ── Specific structural utilities ── */
+
+/* Mobile Carousel native setup */
+.mobile-carousel {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scroll-padding-left: 24px; /* match container padding px-6 */
+  gap: 16px;
+  padding: 0 24px;
+}
+
+/* Hide scrollbar for carousel */
+.mobile-carousel::-webkit-scrollbar { 
+  display: none; 
+}
+.mobile-carousel {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.mobile-carousel > * {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+}
+
+/* Image enforcement to compress visual noise */
+.img-noise-suppress {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  object-fit: cover;
+}
