@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { useRef, useState, useEffect } from 'react';
+import { useRef, useState } from 'react';
 
 export function AtmosphereGallery() {
   const scrollRef = useRef<HTMLDivElement>(null);

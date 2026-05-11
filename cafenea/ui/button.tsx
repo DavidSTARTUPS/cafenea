@@ -24,15 +24,14 @@ const buttonVariants = {
   },
 }
 
-export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+export interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onAnimationStart' | 'onDragStart' | 'onDragEnd' | 'onDrag'> {
   variant?: keyof typeof buttonVariants.variants.variant
   size?: keyof typeof buttonVariants.variants.size
   asChild?: boolean
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant = "default", size = "default", asChild = false, ...props }, ref) => {
-    const Comp = asChild ? "div" : "button"
+  ({ className, variant = "default", size = "default", asChild: _asChild = false, ...props }, ref) => {
     const variantClass = buttonVariants.variants.variant[variant]
     const sizeClass = buttonVariants.variants.size[size]
     
